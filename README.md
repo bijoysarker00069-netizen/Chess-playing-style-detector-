@@ -2,7 +2,7 @@
 
 A small web app that asks twelve questions about chess and estimates your **playstyle** and rough **level**.
 
-- Six knowledge questions (rules, tactics, openings, endgames) estimate your level.
+- Six level questions (three board puzzles and three knowledge questions) estimate your level.
 - Six preference questions place you as an Attacker, Tactician, Positional player or Defender.
 - Plain HTML, CSS and JavaScript. No build step and no dependencies.
 
@@ -21,6 +21,7 @@ Then visit http://localhost:8000.
 All questions live at the top of `app.js`:
 
 - `LEVEL`: the question pool. `t` is the difficulty tier (1 easy, 2 medium, 3 hard), and each quiz picks 2 per tier. The correct answer is always the first entry in `o`. Options are shuffled when shown.
+- `PUZZLES`: board positions (FEN piece placement, White to move). Each quiz shows one puzzle per difficulty tier. The correct move is first in `o`. Check new puzzles with a chess library such as `python-chess` before adding them.
 - `STYLE`: the preference pool (6 are picked per quiz). Each option is `[text, style]` where style is `A`, `T`, `P` or `D`.
 - `BANDS`: the level labels. The level estimate is rough, and adding harder questions makes it more reliable.
 

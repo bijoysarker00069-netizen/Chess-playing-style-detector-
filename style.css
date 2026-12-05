@@ -34,5 +34,10 @@ button:disabled{cursor:default}
 .bars{display:grid;gap:.5rem;margin:1rem 0 2rem}
 .bar{display:grid;grid-template-columns:7.5rem 1fr;align-items:center;gap:.75rem}
 .bar i{display:block;height:1.1rem;background:var(--accent);border:2px solid var(--ink);min-width:2px}
+.board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,22rem);aspect-ratio:1;border:2px solid var(--ink);margin:0 0 1.5rem;box-shadow:4px 4px 0 var(--dark)}
+.sq{display:grid;place-items:center;font:400 clamp(1.4rem,7vw,2.2rem)/1 var(--glyph)}
+.sq.l{background:var(--light)}.sq.d{background:var(--dark)}
+.sq.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 1px #000}
+.sq.b{color:#0b1414}
 @media (max-width:30rem){main{padding:1.25rem 1rem 1.5rem;box-shadow:5px 5px 0 var(--dark)}.bar{grid-template-columns:6rem 1fr}.tile{width:4rem;height:4rem;font-size:2.8rem}}
 @media (prefers-reduced-motion:no-preference){button{transition:background .15s}}

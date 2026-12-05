@@ -31,6 +31,18 @@ const STYLE = [
  {q:"You are in a worse position. What is your plan?",o:[["Create counterplay with an attack","A"],["Search for a trap","T"],["Reorganise and improve slowly","P"],["Dig in and make them prove it","D"]]},
  {q:"You see a piece sacrifice you cannot fully calculate. You...",o:[["Play it, the attack will come","A"],["Calculate more, I want certainty","T"],["Skip it and trust my structure","P"],["Skip it, it is too risky","D"]]}
 ];
+// Board puzzles (verified with a chess engine library). White to move; the correct move is first in o.
+const PUZZLES = [
+ {"t":1,"fen":"6k1/5ppp/8/8/8/8/5PPP/3R2K1","q":"White to move. Find checkmate in one move.","o":["Rd8","f3","Ra1","Rc1"],"e":"Rd8 is checkmate. The king has no safe square and nothing can block or capture."},
+ {"t":1,"fen":"6rk/6pp/8/6N1/8/8/8/6K1","q":"White to move. Find checkmate in one move.","o":["Nf7","Nxh7","Ne4","Kf2"],"e":"Nf7 is checkmate. The king has no safe square and nothing can block or capture."},
+ {"t":1,"fen":"6k1/8/6K1/8/8/8/8/R7","q":"White to move. Find checkmate in one move.","o":["Ra8","Re1","Rg1","Ra6"],"e":"Ra8 is checkmate. The king has no safe square and nothing can block or capture."},
+ {"t":1,"fen":"r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR","q":"White to move. Find checkmate in one move.","o":["Qxf7","Bxf7","Qxe5","Qxh7"],"e":"Qxf7 is checkmate. The king has no safe square and nothing can block or capture."},
+ {"t":2,"fen":"r3k3/8/4N3/8/8/8/8/4K3","q":"White to move. Which move wins material by force?","o":["Nc7","Ng7","Nd4","Kf2"],"e":"Nc7 attacks the king and another piece at once, so White wins material."},
+ {"t":2,"fen":"4k3/8/8/1q3N2/8/8/8/4K3","q":"White to move. Which move wins material by force?","o":["Nd6","Ng7","Ne3","Ng3"],"e":"Nd6 attacks the king and another piece at once, so White wins material."},
+ {"t":2,"fen":"7k/8/8/8/8/8/R7/1R4K1","q":"White to move. Which move forces checkmate in two moves?","o":["Ra7","Ra8","Rb8","Rh2"],"e":"Ra7 forces checkmate on the next move, whatever Black replies."},
+ {"t":3,"fen":"r5k1/5ppp/8/8/8/8/1Q3PPP/1R4K1","q":"White to move. Which move forces checkmate in two moves?","o":["Qb8","Qxg7","Qa2","Kf1"],"e":"Qb8 forces checkmate on the next move, whatever Black replies."},
+ {"t":3,"fen":"5r1k/6pp/7N/8/8/8/Q7/7K","q":"White to move. Which move forces checkmate in two moves?","o":["Qg8","Nf7","Kg1","Qa3"],"e":"Qg8 forces checkmate on the next move, whatever Black replies."}
+];
 const STYLES = {
  A:{n:"Attacker",f:"Mikhail Tal and Paul Morphy",g:"♛︎",t:"You play for the initiative and the enemy king. You will give up material for activity, and you are happiest when the position is on fire. Work on knowing when an attack is sound and when to simplify."},
  T:{n:"Tactician",f:"Garry Kasparov and Alexander Alekhine",g:"♞︎",t:"You see combinations others miss and thrive in open, concrete positions. Calculation is your edge. Work on plans for quiet positions so you do not depend on a tactic appearing."},
@@ -44,11 +56,24 @@ let i, score, tally;
 const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
+const GLYPH = {k:"\u265A",q:"\u265B",r:"\u265C",b:"\u265D",n:"\u265E",p:"\u265F"};
+function boardEl(fen) {
+  const sq = [];
+  fen.split("/").forEach((row, y) => {
+    let x = 0;
+    for (const c of row) {
+      const n = /\d/.test(c) ? +c : 0;
+      if (n) { for (let k = 0; k < n; k++) sq.push(el("span", {className: "sq " + ((x++ + y) % 2 ? "d" : "l")})); }
+      else sq.push(el("span", {className: "sq " + ((x++ + y) % 2 ? "d" : "l") + (c === c.toUpperCase() ? " w" : " b"), textContent: GLYPH[c.toLowerCase()] + "\uFE0E"}));
+    }
+  });
+  return el("div", {className: "board", role: "img", ariaLabel: "Chess puzzle position"}, ...sq);
+}
 function start() {
   i = 0; score = 0; tally = {A:0,T:0,P:0,D:0};
   // interleave: level, style, level, style...
-  // New random set each time: 2 level questions per tier (easy to hard) and 6 style questions, interleaved.
-  const levels = [1, 2, 3].flatMap(t => shuffle(LEVEL.filter(q => q.t === t)).slice(0, 2));
+  // New random set each time: 1 board puzzle and 1 knowledge question per tier (easy to hard) and 6 style questions, interleaved.
+  const levels = [1, 2, 3].flatMap(t => shuffle([shuffle(PUZZLES.filter(q => q.t === t))[0], shuffle(LEVEL.filter(q => q.t === t))[0]]));
   const styles = shuffle(STYLE).slice(0, 6);
   window.order = levels.flatMap((l, k) => [{kind:"level", d:l}, {kind:"style", d:styles[k]}]);
   show();
@@ -76,7 +101,7 @@ function show() {
     };
     box.append(b);
   });
-  app.replaceChildren(h, box); h.focus();
+  app.replaceChildren(h, ...(d.fen ? [boardEl(d.fen)] : []), box); h.focus();
 }
 function result() {
   const ranked = Object.entries(tally).sort((a, b) => b[1] - a[1]);
