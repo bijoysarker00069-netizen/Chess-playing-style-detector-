@@ -22,12 +22,12 @@ const STYLE = [
  {q:"You are low on time. What do you do?",o:[["Throw everything at their king","A"],["Look for one forcing tactic","T"],["Stick to the plan and play simple moves","P"],["Play the safest moves available","D"]]}
 ];
 const STYLES = {
- A:{n:"Attacker",t:"You play for the initiative and the enemy king. You will give up material for activity, and you are happiest when the position is on fire. Work on knowing when an attack is sound and when to simplify."},
- T:{n:"Tactician",t:"You see combinations others miss and thrive in open, concrete positions. Calculation is your edge. Work on plans for quiet positions so you do not depend on a tactic appearing."},
- P:{n:"Positional player",t:"You value structure, space and long-term advantages, and you are comfortable in endgames. Work on tactics and initiative so you can strike when the position calls for it."},
- D:{n:"Defender",t:"You are patient and hard to beat. You absorb pressure, trade the dangerous pieces, and counter-attack when the opponent overreaches. Work on taking the initiative before it is handed to you."}
+ A:{n:"Attacker",f:"Mikhail Tal and Paul Morphy",t:"You play for the initiative and the enemy king. You will give up material for activity, and you are happiest when the position is on fire. Work on knowing when an attack is sound and when to simplify."},
+ T:{n:"Tactician",f:"Garry Kasparov and Alexander Alekhine",t:"You see combinations others miss and thrive in open, concrete positions. Calculation is your edge. Work on plans for quiet positions so you do not depend on a tactic appearing."},
+ P:{n:"Positional player",f:"Anatoly Karpov and Jose Raul Capablanca",t:"You value structure, space and long-term advantages, and you are comfortable in endgames. Work on tactics and initiative so you can strike when the position calls for it."},
+ D:{n:"Defender",f:"Tigran Petrosian and Ulf Andersson",t:"You are patient and hard to beat. You absorb pressure, trade the dangerous pieces, and counter-attack when the opponent overreaches. Work on taking the initiative before it is handed to you."}
 };
-const BANDS = [["Beginner","under about 800"],["Improving player","about 800 to 1200"],["Club player","about 1200 to 1500"],["Strong club player","about 1500 to 1800"],["Advanced","about 1800 to 2000"],["Expert","2000 and above"]];
+const BANDS = [["Beginner","400 to 800"],["Beginner","800 to 1000"],["Improving player","1000 to 1200"],["Club player","1200 to 1500"],["Strong club player","1500 to 1800"],["Advanced","1800 to 2000"],["Expert","2000 and above"]];
 
 const app = document.getElementById("app"), strip = document.getElementById("strip");
 let i, score, tally;
@@ -74,10 +74,10 @@ function result() {
   const again = el("button", {type: "button", className: "primary"}, "Retake the quiz");
   again.onclick = start;
   const top = el("div", {className: "res"},
-    el("p", {className: "kicker"}, "Your playstyle"), el("p", {className: "big", tabIndex: -1}, st.n + blend), el("p", {}, st.t));
+    el("p", {className: "kicker"}, "Your playstyle"), el("p", {className: "big", tabIndex: -1}, st.n + blend), el("p", {}, st.t), el("p", {}, "Similar to: " + st.f + "."));
   const lvl = el("div", {className: "res"},
     el("p", {className: "kicker"}, `Your level (${score} of 6 correct)`), el("p", {className: "big"}, band[0]),
-    el("p", {}, `Roughly ${band[1]} Elo. Six questions give a rough estimate only, so treat it as a starting point.`));
+    el("p", {}, `Estimated rating: ${band[1]} Elo. Six questions give a rough estimate only, so treat it as a starting point.`));
   app.replaceChildren(top, bars, lvl, again);
   top.querySelector(".big").focus();
 }
