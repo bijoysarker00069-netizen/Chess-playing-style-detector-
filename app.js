@@ -1,17 +1,21 @@
-// Chess Profile: 6 level questions (scored) interleaved with 6 style questions (preference).
-const LEVEL = [
- {q:"A king is attacked and cannot move away, block, or capture the attacker. What is this called?",
-  o:["Checkmate","Stalemate","Zugzwang","Discovered check"],e:"That is checkmate, and the game ends. Stalemate is when the side to move has no legal move but is not in check."},
- {q:"One piece attacks two enemy pieces at the same time. What is this tactic called?",
-  o:["Fork","Pin","Skewer","Deflection"],e:"A fork. Knights are the classic forking piece because they attack in an unusual shape."},
- {q:"After 1.e4 e5 2.Nf3 Nc6, which third move for White creates the Italian Game?",
-  o:["3.Bc4","3.Bb5","3.d4","3.Nc3"],e:"3.Bc4 is the Italian. 3.Bb5 is the Ruy Lopez, 3.d4 the Scotch, and 3.Nc3 the Four Knights setup."},
- {q:"In rook endgames, where does the rook usually belong relative to a passed pawn?",
-  o:["Behind it, from either side","In front of it","Next to your king","On the back rank"],e:"Behind the passed pawn (the Tarrasch rule). The rook keeps its power as the pawn advances."},
- {q:"What does the Lucena position teach?",
-  o:["How to win a rook and pawn endgame by building a bridge","How to draw a rook endgame from the sixth rank","How to mate with bishop and knight","How to win with two connected passed pawns"],e:"Lucena shows how to win with a rook and a pawn on the seventh by building a bridge. The Philidor position is the drawing method."},
- {q:"What is the opposition in a king and pawn ending?",
-  o:["Kings face each other with one square between them and the opponent must move","Both kings stand side by side","One king blocks an enemy pawn","Kings trade off"],e:"Holding the opposition forces the enemy king to give way, which often decides pawn endings."}
+// Chess Profile: 6 level questions (scored) interleaved with 6 style questions (preference), drawn at random from larger pools.
+const LEVEL = [ // t = difficulty tier (1 easy, 2 medium, 3 hard). The correct answer is always first in o.
+ {t:1,q:"A king is attacked and cannot move away, block, or capture the attacker. What is this called?",o:["Checkmate","Stalemate","Zugzwang","Discovered check"],e:"That is checkmate, and the game ends. Stalemate is when the side to move has no legal move but is not in check."},
+ {t:1,q:"One piece attacks two enemy pieces at the same time. What is this tactic called?",o:["Fork","Pin","Skewer","Deflection"],e:"A fork. Knights are the classic forking piece because they attack in an unusual shape."},
+ {t:1,q:"Which piece can jump over other pieces?",o:["Knight","Bishop","Rook","Queen"],e:"Only the knight jumps over other pieces. The rook also moves in a special way when castling, but it does not jump during normal play."},
+ {t:1,q:"Which special move moves the king and a rook in the same turn?",o:["Castling","En passant","Promotion","Fianchetto"],e:"Castling tucks the king away and brings a rook toward the centre."},
+ {t:1,q:"In the usual point values, a rook is worth how many pawns?",o:["5","3","7","9"],e:"Pawn 1, knight and bishop 3, rook 5, queen 9. The values help you judge trades."},
+ {t:2,q:"After 1.e4 e5 2.Nf3 Nc6, which third move for White creates the Italian Game?",o:["3.Bc4","3.Bb5","3.d4","3.Nc3"],e:"3.Bc4 is the Italian. 3.Bb5 is the Ruy Lopez, 3.d4 the Scotch, and 3.Nc3 the Four Knights setup."},
+ {t:2,q:"A piece cannot safely move because a more valuable piece sits behind it on the same line. What is this called?",o:["A pin","A fork","A discovered attack","Overloading"],e:"That is a pin. If the piece behind is the king, the pinned piece cannot legally move."},
+ {t:2,q:"What is a fianchetto?",o:["Moving the b- or g-pawn one square so a bishop can sit on the long diagonal","A pawn sacrifice in the opening","Trading both queens early","Castling on the queenside"],e:"A fianchetto develops a bishop to b2, g2, b7 or g7, aiming it along the long diagonal."},
+ {t:2,q:"Which set of opening principles is the most widely taught?",o:["Control the centre, develop your pieces, and castle","Bring the queen out early to attack","Move the same piece many times","Push the edge pawns first"],e:"Fight for the centre, develop knights and bishops, and get your king safe by castling."},
+ {t:2,q:"What is a back-rank mate?",o:["A rook or queen checks a king trapped behind its own pawns on the first rank","A mate delivered by two knights","A mate by a pawn on the seventh rank","Winning the opponent's last rook"],e:"The king's own pawns block its escape squares, so one check on the back rank can be mate. Making luft (a pawn move) prevents it."},
+ {t:3,q:"In rook endgames, where does the rook usually belong relative to a passed pawn?",o:["Behind it, from either side","In front of it","Next to your king","On the back rank"],e:"Behind the passed pawn (the Tarrasch rule). The rook keeps its power as the pawn advances."},
+ {t:3,q:"What does the Lucena position teach?",o:["How to win a rook and pawn endgame by building a bridge","How to draw a rook endgame from the sixth rank","How to mate with bishop and knight","How to win with two connected passed pawns"],e:"Lucena shows how to win with a rook and a pawn on the seventh by building a bridge. The Philidor position is the drawing method."},
+ {t:3,q:"What is the opposition in a king and pawn ending?",o:["Kings face each other with one square between them and the opponent must move","Both kings stand side by side","One king blocks an enemy pawn","Kings trade off"],e:"Holding the opposition forces the enemy king to give way, which often decides pawn endings."},
+ {t:3,q:"What is a zwischenzug?",o:["An in-between move, often a check or threat, played before the expected reply","Moving a pawn two squares on its first move","A move that offers a draw","Giving up the exchange for a positional advantage"],e:"A zwischenzug (intermediate move) changes the move order, so you cannot assume the obvious recapture is best."},
+ {t:3,q:"What is a minority attack?",o:["Advancing a smaller group of pawns against a larger one to create weaknesses","Attacking with fewer pieces than the opponent","A sacrifice that leaves you with fewer pieces","Attacking the weakest pawn with the king"],e:"It is common in Queen's Gambit structures, where White pushes the b-pawn against Black's queenside majority."},
+ {t:3,q:"In chess strategy, what is prophylaxis?",o:["Preventing the opponent's plan or threat before it happens","Attacking the enemy king with all your pieces","Trading queens to reach an endgame","Sacrificing a pawn for development"],e:"Prophylaxis means asking what your opponent wants to do and stopping it, a hallmark of players like Karpov and Petrosian."}
 ];
 const STYLE = [
  {q:"Which game would you rather win?",o:[["A wild attack with sacrifices","A"],["A combination that wins material","T"],["A slow squeeze in a better endgame","P"],["A tough defence that turns into a win","D"]]},
@@ -19,7 +23,13 @@ const STYLE = [
  {q:"Which opening sounds most like you?",o:[["Sharp gambits, such as the King's Gambit","A"],["Open positions with lots of tactics","T"],["Solid structure, such as the Queen's Gambit","P"],["Reliable setups, such as the Caro-Kann","D"]]},
  {q:"The position is equal and nothing is happening. You...",o:[["Create threats against the king","A"],["Look for a tactic to shake things up","T"],["Improve your worst piece","P"],["Trade pieces and keep it safe","D"]]},
  {q:"Which kind of study do you enjoy most?",o:[["Famous attacking games","A"],["Puzzles","T"],["Endgames and pawn structures","P"],["Defensive technique and prophylaxis","D"]]},
- {q:"You are low on time. What do you do?",o:[["Throw everything at their king","A"],["Look for one forcing tactic","T"],["Stick to the plan and play simple moves","P"],["Play the safest moves available","D"]]}
+ {q:"You are low on time. What do you do?",o:[["Throw everything at their king","A"],["Look for one forcing tactic","T"],["Stick to the plan and play simple moves","P"],["Play the safest moves available","D"]]},
+ {q:"Your opponent plays a quiet, solid opening. How do you feel?",o:[["Restless, I will try to complicate things","A"],["Fine, tactics will appear later","T"],["Happy, I like a long manoeuvring game","P"],["Comfortable, I can wait for mistakes","D"]]},
+ {q:"You win material early. What next?",o:[["Go straight for the king","A"],["Look for a clean knockout","T"],["Trade pieces down to a simple win","P"],["Make everything safe first","D"]]},
+ {q:"Opposite-side castling means a pawn storm race. How does that sound?",o:[["Exciting, I would start the race","A"],["Full of tactics, so I like it","T"],["Too risky, I prefer balance","P"],["Dangerous, I would stay solid","D"]]},
+ {q:"Which compliment would you like most after a game?",o:[["Fearless","A"],["Sharp-eyed","T"],["Deep understanding","P"],["Unbreakable","D"]]},
+ {q:"You are in a worse position. What is your plan?",o:[["Create counterplay with an attack","A"],["Search for a trap","T"],["Reorganise and improve slowly","P"],["Dig in and make them prove it","D"]]},
+ {q:"You see a piece sacrifice you cannot fully calculate. You...",o:[["Play it, the attack will come","A"],["Calculate more, I want certainty","T"],["Skip it and trust my structure","P"],["Skip it, it is too risky","D"]]}
 ];
 const STYLES = {
  A:{n:"Attacker",f:"Mikhail Tal and Paul Morphy",t:"You play for the initiative and the enemy king. You will give up material for activity, and you are happiest when the position is on fire. Work on knowing when an attack is sound and when to simplify."},
@@ -37,7 +47,10 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 function start() {
   i = 0; score = 0; tally = {A:0,T:0,P:0,D:0};
   // interleave: level, style, level, style...
-  window.order = LEVEL.flatMap((l, k) => [{kind:"level", d:l}, {kind:"style", d:STYLE[k]}]);
+  // New random set each time: 2 level questions per tier (easy to hard) and 6 style questions, interleaved.
+  const levels = [1, 2, 3].flatMap(t => shuffle(LEVEL.filter(q => q.t === t)).slice(0, 2));
+  const styles = shuffle(STYLE).slice(0, 6);
+  window.order = levels.flatMap((l, k) => [{kind:"level", d:l}, {kind:"style", d:styles[k]}]);
   show();
 }
 function drawStrip() {

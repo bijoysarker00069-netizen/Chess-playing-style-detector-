@@ -20,8 +20,8 @@ Then visit http://localhost:8000.
 
 All questions live at the top of `app.js`:
 
-- `LEVEL`: the correct answer is always the first entry in `o`. Options are shuffled when shown.
-- `STYLE`: each option is `[text, style]` where style is `A`, `T`, `P` or `D`.
+- `LEVEL`: the question pool. `t` is the difficulty tier (1 easy, 2 medium, 3 hard), and each quiz picks 2 per tier. The correct answer is always the first entry in `o`. Options are shuffled when shown.
+- `STYLE`: the preference pool (6 are picked per quiz). Each option is `[text, style]` where style is `A`, `T`, `P` or `D`.
 - `BANDS`: the level labels. The level estimate is rough, and adding harder questions makes it more reliable.
 
 ## Deploy with GitHub Pages
