@@ -1,0 +1,33 @@
+# Chess Profile
+
+A small web app that asks twelve questions about chess and estimates your **playstyle** and rough **level**.
+
+- Six knowledge questions (rules, tactics, openings, endgames) estimate your level.
+- Six preference questions place you as an Attacker, Tactician, Positional player or Defender.
+- Plain HTML, CSS and JavaScript. No build step and no dependencies.
+
+## Run it
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit http://localhost:8000.
+
+## Customise
+
+All questions live at the top of `app.js`:
+
+- `LEVEL`: the correct answer is always the first entry in `o`. Options are shuffled when shown.
+- `STYLE`: each option is `[text, style]` where style is `A`, `T`, `P` or `D`.
+- `BANDS`: the level labels. The level estimate is rough, and adding harder questions makes it more reliable.
+
+## Deploy with GitHub Pages
+
+Push to GitHub, then go to **Settings → Pages**, choose the `main` branch and the root folder, and save.
+
+## License
+
+MIT
