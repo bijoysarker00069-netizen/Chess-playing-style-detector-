@@ -31,19 +31,19 @@ const STYLE = [
  {q:"You are in a worse position. What is your plan?",o:[["Create counterplay with an attack","A"],["Search for a trap","T"],["Reorganise and improve slowly","P"],["Dig in and make them prove it","D"]]},
  {q:"You see a piece sacrifice you cannot fully calculate. You...",o:[["Play it, the attack will come","A"],["Calculate more, I want certainty","T"],["Skip it and trust my structure","P"],["Skip it, it is too risky","D"]]}
 ];
-// Board puzzles (verified with a chess engine library). White to move; the correct move is first in o.
+// Board puzzles (verified with a chess engine library). White to move. m = accepted moves (from+to squares, best first), s = answer shown.
 const PUZZLES = [
- {"t":1,"fen":"6k1/5ppp/8/8/8/8/5PPP/3R2K1","q":"White to move. Find checkmate in one move.","o":["Rd8","f3","Ra1","Rc1"],"e":"Rd8 is checkmate. The king has no safe square and nothing can block or capture."},
- {"t":1,"fen":"6rk/6pp/8/6N1/8/8/8/6K1","q":"White to move. Find checkmate in one move.","o":["Nf7","Nxh7","Ne4","Kf2"],"e":"Nf7 is checkmate. The king has no safe square and nothing can block or capture."},
- {"t":1,"fen":"6k1/8/6K1/8/8/8/8/R7","q":"White to move. Find checkmate in one move.","o":["Ra8","Re1","Rg1","Ra6"],"e":"Ra8 is checkmate. The king has no safe square and nothing can block or capture."},
- {"t":1,"fen":"r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR","q":"White to move. Find checkmate in one move.","o":["Qxf7","Bxf7","Qxe5","Qxh7"],"e":"Qxf7 is checkmate. The king has no safe square and nothing can block or capture."},
- {"t":1,"fen":"k7/8/1K6/8/8/8/8/7R","q":"White to move. Find checkmate in one move.","o":["Rh8","Ra1","Rh7","Rh6"],"e":"Rh8 is checkmate. The king has no safe square and nothing can block or capture."},
- {"t":1,"fen":"6k1/5ppp/8/8/8/8/8/Q3K3","q":"White to move. Find checkmate in one move.","o":["Qa8","Qxg7","Qa4","Qd4"],"e":"Qa8 is checkmate. The king has no safe square and nothing can block or capture."},
- {"t":2,"fen":"r3k3/8/4N3/8/8/8/8/4K3","q":"White to move. Which move wins material by force?","o":["Nc7","Ng7","Kf1","Nf8"],"e":"Nc7 attacks the king and another piece at once, so White wins material."},
- {"t":2,"fen":"4k3/8/8/1q3N2/8/8/8/4K3","q":"White to move. Which move wins material by force?","o":["Nd6","Ng7","Ne7","Ng3"],"e":"Nd6 attacks the king and another piece at once, so White wins material."},
- {"t":2,"fen":"7k/8/8/8/8/8/R7/1R4K1","q":"White to move. Which move forces checkmate in two moves?","o":["Ra7","Ra8","Rb8","Rh2"],"e":"Ra7 forces checkmate on the next move, whatever Black replies."},
- {"t":3,"fen":"r5k1/5ppp/8/8/8/8/1Q3PPP/1R4K1","q":"White to move. Which move forces checkmate in two moves?","o":["Qb8","Qxg7","f3","Kh1"],"e":"Qb8 forces checkmate on the next move, whatever Black replies."},
- {"t":3,"fen":"5r1k/6pp/7N/8/8/8/Q7/7K","q":"White to move. Which move forces checkmate in two moves?","o":["Qg8","Nf7","Qh2","Qb1"],"e":"Qg8 forces checkmate on the next move, whatever Black replies."}
+ {"t":1,"fen":"6k1/5ppp/8/8/8/8/5PPP/3R2K1","q":"White to move. Find checkmate in one move.","m":["d1d8"],"s":"Rd8","e":"Rd8 is checkmate. The king has no safe square and nothing can block or capture."},
+ {"t":1,"fen":"6rk/6pp/8/6N1/8/8/8/6K1","q":"White to move. Find checkmate in one move.","m":["g5f7"],"s":"Nf7","e":"Nf7 is checkmate. The king has no safe square and nothing can block or capture."},
+ {"t":1,"fen":"6k1/8/6K1/8/8/8/8/R7","q":"White to move. Find checkmate in one move.","m":["a1a8"],"s":"Ra8","e":"Ra8 is checkmate. The king has no safe square and nothing can block or capture."},
+ {"t":1,"fen":"r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR","q":"White to move. Find checkmate in one move.","m":["h5f7"],"s":"Qxf7","e":"Qxf7 is checkmate. The king has no safe square and nothing can block or capture."},
+ {"t":1,"fen":"k7/8/1K6/8/8/8/8/7R","q":"White to move. Find checkmate in one move.","m":["h1h8"],"s":"Rh8","e":"Rh8 is checkmate. The king has no safe square and nothing can block or capture."},
+ {"t":1,"fen":"6k1/5ppp/8/8/8/8/8/Q3K3","q":"White to move. Find checkmate in one move.","m":["a1a8"],"s":"Qa8","e":"Qa8 is checkmate. The king has no safe square and nothing can block or capture."},
+ {"t":2,"fen":"r3k3/8/4N3/8/8/8/8/4K3","q":"White to move. Find the move that wins material by force.","m":["e6c7"],"s":"Nc7","e":"Nc7 attacks the king and another piece at once, so White wins material."},
+ {"t":2,"fen":"4k3/8/8/1q3N2/8/8/8/4K3","q":"White to move. Find the move that wins material by force.","m":["f5d6"],"s":"Nd6","e":"Nd6 attacks the king and another piece at once, so White wins material."},
+ {"t":2,"fen":"7k/8/8/8/8/8/R7/1R4K1","q":"White to move. Find a move that forces checkmate in two.","m":["a2a7","b1b7"],"s":"Ra7","e":"Ra7 forces checkmate on the next move, whatever Black replies."},
+ {"t":3,"fen":"r5k1/5ppp/8/8/8/8/1Q3PPP/1R4K1","q":"White to move. Find a move that forces checkmate in two.","m":["b2b8"],"s":"Qb8","e":"Qb8 forces checkmate on the next move, whatever Black replies."},
+ {"t":3,"fen":"5r1k/6pp/7N/8/8/8/Q7/7K","q":"White to move. Find a move that forces checkmate in two.","m":["a2g8"],"s":"Qg8","e":"Qg8 forces checkmate on the next move, whatever Black replies."}
 ];
 const STYLES = {
  A:{n:"Attacker",f:"Mikhail Tal and Paul Morphy",g:"♛︎",t:"You play for the initiative and the enemy king. You will give up material for activity, and you are happiest when the position is on fire. Work on knowing when an attack is sound and when to simplify."},
@@ -60,17 +60,60 @@ const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { c
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
 const GLYPH = {k:"\u265A",q:"\u265B",r:"\u265C",b:"\u265D",n:"\u265E",p:"\u265F"};
-function boardEl(fen) {
-  const sq = [];
+const PN = {k:"king",q:"queen",r:"rook",b:"bishop",n:"knight",p:"pawn"};
+function boardEl(fen, onSquare) {
+  const files = "abcdefgh", sq = [];
   fen.split("/").forEach((row, y) => {
     let x = 0;
     for (const c of row) {
       const n = /\d/.test(c) ? +c : 0;
-      if (n) { for (let k = 0; k < n; k++) sq.push(el("span", {className: "sq " + ((x++ + y) % 2 ? "d" : "l")})); }
-      else sq.push(el("span", {className: "sq " + ((x++ + y) % 2 ? "d" : "l") + (c === c.toUpperCase() ? " w" : " b"), textContent: GLYPH[c.toLowerCase()] + "\uFE0E"}));
+      for (let k = 0; k < (n || 1); k++) {
+        const p = n ? "" : c, name = files[x] + (8 - y);
+        const b = el("button", {type: "button", className: "sq " + ((x + y) % 2 ? "d" : "l") + (p ? (p === p.toUpperCase() ? " w" : " b") : ""),
+          textContent: p ? GLYPH[p.toLowerCase()] + "\uFE0E" : "", ariaLabel: p ? `${name} ${p === p.toUpperCase() ? "white" : "black"} ${PN[p.toLowerCase()]}` : name});
+        b.dataset.sq = name; b.dataset.p = p; b.onclick = () => onSquare(b);
+        sq.push(b); x++;
+      }
     }
   });
-  return el("div", {className: "board", role: "img", ariaLabel: "Chess puzzle position"}, ...sq);
+  return el("div", {className: "board", role: "group", ariaLabel: "Chess board, White at the bottom"}, ...sq);
+}
+// Play a puzzle by tapping a piece, then its destination. done(true) only if solved on the first try.
+function movePuzzle(head, d, label, done) {
+  let sel = null, missed = false, over = false;
+  const h = el("h2", {tabIndex: -1}, d.q);
+  const hint = el("p", {className: "kicker"}, "Tap a piece, then tap where it goes.");
+  const status = el("p", {className: "note", hidden: true, role: "status"});
+  const actions = el("div", {className: "actions"});
+  const pick = b => { if (sel) sel.classList.remove("sel"); sel = b; if (b) b.classList.add("sel"); };
+  const say = t => { status.hidden = false; status.textContent = t; };
+  const sqr = n => board.querySelector(`[data-sq="${n}"]`);
+  const move = uci => {
+    const a = sqr(uci.slice(0, 2)), z = sqr(uci.slice(2, 4));
+    z.textContent = a.textContent; z.dataset.p = a.dataset.p; z.classList.remove("b"); z.classList.add("w");
+    a.textContent = ""; a.dataset.p = ""; a.classList.remove("w"); pick(null); a.classList.add("last"); z.classList.add("last");
+  };
+  const end = (ok, text) => {
+    over = true; board.querySelectorAll("button").forEach(b => b.disabled = true); say(text);
+    const go = el("button", {type: "button", className: "primary"}, label); go.onclick = () => done(ok);
+    actions.replaceChildren(go); go.focus();
+  };
+  const board = boardEl(d.fen, b => {
+    if (over) return;
+    const p = b.dataset.p, mine = p !== "" && p === p.toUpperCase();
+    if (!sel) { if (mine) pick(b); return; }
+    if (b === sel) return pick(null);
+    if (mine) return pick(b);
+    const uci = sel.dataset.sq + b.dataset.sq;
+    if (d.m.includes(uci)) { move(uci); return end(!missed, "Correct. " + d.e); }
+    missed = true; pick(null); say("Not the best move. Try again.");
+    if (!actions.children.length) {
+      const ans = el("button", {type: "button"}, "Show answer");
+      ans.onclick = () => { move(d.m[0]); end(false, `The answer was ${d.s}. ` + d.e); };
+      actions.append(ans);
+    }
+  });
+  app.replaceChildren(...head, h, hint, board, status, actions); h.focus();
 }
 function start() {
   strip.hidden = false; menuBtn.hidden = false;
@@ -89,6 +132,7 @@ function show() {
   drawStrip();
   if (i >= window.order.length) return result();
   const {kind, d} = window.order[i];
+  if (d.fen) return movePuzzle([], d, i === window.order.length - 1 ? "See my profile" : "Next question", ok => { if (ok) score++; i++; show(); });
   const h = el("h2", {tabIndex: -1}, d.q), box = el("div", {className: "opts"});
   const opts = kind === "level" ? shuffle(d.o.map((t, k) => [t, k === 0])) : shuffle(d.o);
   const next = () => { i++; show(); };
@@ -105,7 +149,7 @@ function show() {
     };
     box.append(b);
   });
-  app.replaceChildren(h, ...(d.fen ? [boardEl(d.fen)] : []), box); h.focus();
+  app.replaceChildren(h, box); h.focus();
 }
 function result() {
   const ranked = Object.entries(tally).sort((a, b) => b[1] - a[1]);
@@ -138,23 +182,8 @@ function puzzles() {
 }
 function puzzle() {
   if (pi >= pz.length) return puzzleDone();
-  const d = pz[pi], box = el("div", {className: "opts"});
-  const opts = shuffle(d.o.map((t, k) => [t, k === 0]));
   const meta = el("p", {className: "kicker"}, `Puzzle ${pi + 1} of ${pz.length}. Solved: ${ps}`);
-  const h = el("h2", {tabIndex: -1}, d.q);
-  opts.forEach(([t, v]) => {
-    const b = el("button", {type: "button"}, t);
-    b.onclick = () => {
-      if (v) ps++;
-      [...box.children].forEach((c, k) => { c.disabled = true; if (opts[k][1]) c.classList.add("ok"); });
-      if (!v) b.classList.add("bad");
-      app.append(el("p", {className: "note"}, (v ? "Correct. " : "Not quite. ") + d.e));
-      const go = el("button", {type: "button", className: "primary"}, pi === pz.length - 1 ? "See my score" : "Next puzzle");
-      go.onclick = () => { pi++; puzzle(); }; app.append(go); go.focus();
-    };
-    box.append(b);
-  });
-  app.replaceChildren(meta, h, boardEl(d.fen), box); h.focus();
+  movePuzzle([meta], pz[pi], pi === pz.length - 1 ? "See my score" : "Next puzzle", ok => { if (ok) ps++; pi++; puzzle(); });
 }
 function puzzleDone() {
   const again = el("button", {type: "button", className: "primary"}, "Play again"), back = el("button", {type: "button"}, "Back to menu");

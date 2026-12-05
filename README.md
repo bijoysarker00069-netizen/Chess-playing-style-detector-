@@ -25,7 +25,7 @@ Then visit http://localhost:8000.
 All questions live at the top of `app.js`:
 
 - `LEVEL`: the question pool. `t` is the difficulty tier (1 easy, 2 medium, 3 hard), and each quiz picks 2 per tier. The correct answer is always the first entry in `o`. Options are shuffled when shown.
-- `PUZZLES`: board positions (FEN piece placement, White to move). Each quiz shows one puzzle per difficulty tier. The correct move is first in `o`. Check new puzzles with a chess library such as `python-chess` before adding them.
+- `PUZZLES`: board positions (FEN piece placement, White to move). Players tap a piece, then its destination. `m` lists the accepted moves as from+to squares (for example `d1d8`, best first) and `s` is the answer shown. Check new puzzles with a chess library such as `python-chess` before adding them.
 - `STYLE`: the preference pool (6 are picked per quiz). Each option is `[text, style]` where style is `A`, `T`, `P` or `D`.
 - `BANDS`: the level labels. The level estimate is rough, and adding harder questions makes it more reliable.
 
