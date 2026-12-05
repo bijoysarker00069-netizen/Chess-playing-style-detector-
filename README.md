@@ -6,6 +6,10 @@ A small web app that asks twelve questions about chess and estimates your **play
 - Six preference questions place you as an Attacker, Tactician, Positional player or Defender.
 - Plain HTML, CSS and JavaScript. No build step and no dependencies.
 
+## Modes
+
+The home screen offers two modes: the playstyle and level quiz, and a separate puzzle trainer that cycles through every puzzle in random order with a score at the end.
+
 ## Run it
 
 Open `index.html` in a browser, or serve the folder:

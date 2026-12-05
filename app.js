@@ -37,11 +37,13 @@ const PUZZLES = [
  {"t":1,"fen":"6rk/6pp/8/6N1/8/8/8/6K1","q":"White to move. Find checkmate in one move.","o":["Nf7","Nxh7","Ne4","Kf2"],"e":"Nf7 is checkmate. The king has no safe square and nothing can block or capture."},
  {"t":1,"fen":"6k1/8/6K1/8/8/8/8/R7","q":"White to move. Find checkmate in one move.","o":["Ra8","Re1","Rg1","Ra6"],"e":"Ra8 is checkmate. The king has no safe square and nothing can block or capture."},
  {"t":1,"fen":"r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR","q":"White to move. Find checkmate in one move.","o":["Qxf7","Bxf7","Qxe5","Qxh7"],"e":"Qxf7 is checkmate. The king has no safe square and nothing can block or capture."},
- {"t":2,"fen":"r3k3/8/4N3/8/8/8/8/4K3","q":"White to move. Which move wins material by force?","o":["Nc7","Ng7","Nd4","Kf2"],"e":"Nc7 attacks the king and another piece at once, so White wins material."},
- {"t":2,"fen":"4k3/8/8/1q3N2/8/8/8/4K3","q":"White to move. Which move wins material by force?","o":["Nd6","Ng7","Ne3","Ng3"],"e":"Nd6 attacks the king and another piece at once, so White wins material."},
+ {"t":1,"fen":"k7/8/1K6/8/8/8/8/7R","q":"White to move. Find checkmate in one move.","o":["Rh8","Ra1","Rh7","Rh6"],"e":"Rh8 is checkmate. The king has no safe square and nothing can block or capture."},
+ {"t":1,"fen":"6k1/5ppp/8/8/8/8/8/Q3K3","q":"White to move. Find checkmate in one move.","o":["Qa8","Qxg7","Qa4","Qd4"],"e":"Qa8 is checkmate. The king has no safe square and nothing can block or capture."},
+ {"t":2,"fen":"r3k3/8/4N3/8/8/8/8/4K3","q":"White to move. Which move wins material by force?","o":["Nc7","Ng7","Kf1","Nf8"],"e":"Nc7 attacks the king and another piece at once, so White wins material."},
+ {"t":2,"fen":"4k3/8/8/1q3N2/8/8/8/4K3","q":"White to move. Which move wins material by force?","o":["Nd6","Ng7","Ne7","Ng3"],"e":"Nd6 attacks the king and another piece at once, so White wins material."},
  {"t":2,"fen":"7k/8/8/8/8/8/R7/1R4K1","q":"White to move. Which move forces checkmate in two moves?","o":["Ra7","Ra8","Rb8","Rh2"],"e":"Ra7 forces checkmate on the next move, whatever Black replies."},
- {"t":3,"fen":"r5k1/5ppp/8/8/8/8/1Q3PPP/1R4K1","q":"White to move. Which move forces checkmate in two moves?","o":["Qb8","Qxg7","Qa2","Kf1"],"e":"Qb8 forces checkmate on the next move, whatever Black replies."},
- {"t":3,"fen":"5r1k/6pp/7N/8/8/8/Q7/7K","q":"White to move. Which move forces checkmate in two moves?","o":["Qg8","Nf7","Kg1","Qa3"],"e":"Qg8 forces checkmate on the next move, whatever Black replies."}
+ {"t":3,"fen":"r5k1/5ppp/8/8/8/8/1Q3PPP/1R4K1","q":"White to move. Which move forces checkmate in two moves?","o":["Qb8","Qxg7","f3","Kh1"],"e":"Qb8 forces checkmate on the next move, whatever Black replies."},
+ {"t":3,"fen":"5r1k/6pp/7N/8/8/8/Q7/7K","q":"White to move. Which move forces checkmate in two moves?","o":["Qg8","Nf7","Qh2","Qb1"],"e":"Qg8 forces checkmate on the next move, whatever Black replies."}
 ];
 const STYLES = {
  A:{n:"Attacker",f:"Mikhail Tal and Paul Morphy",g:"♛︎",t:"You play for the initiative and the enemy king. You will give up material for activity, and you are happiest when the position is on fire. Work on knowing when an attack is sound and when to simplify."},
@@ -52,7 +54,8 @@ const STYLES = {
 const BANDS = [["Beginner","400 to 800"],["Beginner","800 to 1000"],["Improving player","1000 to 1200"],["Club player","1200 to 1500"],["Strong club player","1500 to 1800"],["Advanced","1800 to 2000"],["Expert","2000 and above"]];
 
 const app = document.getElementById("app"), strip = document.getElementById("strip");
-let i, score, tally;
+let menuBtn;
+let i, score, tally, pz, pi, ps;
 const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
@@ -70,6 +73,7 @@ function boardEl(fen) {
   return el("div", {className: "board", role: "img", ariaLabel: "Chess puzzle position"}, ...sq);
 }
 function start() {
+  strip.hidden = false; menuBtn.hidden = false;
   i = 0; score = 0; tally = {A:0,T:0,P:0,D:0};
   // interleave: level, style, level, style...
   // New random set each time: 1 board puzzle and 1 knowledge question per tier (easy to hard) and 6 style questions, interleaved.
@@ -119,4 +123,49 @@ function result() {
   app.replaceChildren(top, bars, lvl, again);
   top.querySelector(".big").focus();
 }
-start();
+function home() {
+  strip.hidden = true; menuBtn.hidden = true;
+  const opt = (title, sub, fn) => { const b = el("button", {type: "button"}, el("strong", {}, title), el("span", {}, sub)); b.onclick = fn; return b; };
+  const h = el("h2", {tabIndex: -1}, "What do you want to do?");
+  app.replaceChildren(h, el("div", {className: "opts"},
+    opt("Find my playstyle and level", "12 questions, including board puzzles", start),
+    opt("Play puzzles", "Find the best move in checkmate and tactics positions", puzzles)));
+  h.focus();
+}
+function puzzles() {
+  strip.hidden = true; menuBtn.hidden = false;
+  pz = shuffle(PUZZLES); pi = 0; ps = 0; puzzle();
+}
+function puzzle() {
+  if (pi >= pz.length) return puzzleDone();
+  const d = pz[pi], box = el("div", {className: "opts"});
+  const opts = shuffle(d.o.map((t, k) => [t, k === 0]));
+  const meta = el("p", {className: "kicker"}, `Puzzle ${pi + 1} of ${pz.length}. Solved: ${ps}`);
+  const h = el("h2", {tabIndex: -1}, d.q);
+  opts.forEach(([t, v]) => {
+    const b = el("button", {type: "button"}, t);
+    b.onclick = () => {
+      if (v) ps++;
+      [...box.children].forEach((c, k) => { c.disabled = true; if (opts[k][1]) c.classList.add("ok"); });
+      if (!v) b.classList.add("bad");
+      app.append(el("p", {className: "note"}, (v ? "Correct. " : "Not quite. ") + d.e));
+      const go = el("button", {type: "button", className: "primary"}, pi === pz.length - 1 ? "See my score" : "Next puzzle");
+      go.onclick = () => { pi++; puzzle(); }; app.append(go); go.focus();
+    };
+    box.append(b);
+  });
+  app.replaceChildren(meta, h, boardEl(d.fen), box); h.focus();
+}
+function puzzleDone() {
+  const again = el("button", {type: "button", className: "primary"}, "Play again"), back = el("button", {type: "button"}, "Back to menu");
+  again.onclick = puzzles; back.onclick = home;
+  const msg = ps === pz.length ? "A perfect score." : ps >= pz.length / 2 ? "Solid tactics. Play again to catch the rest." : "Keep practising. Each puzzle explains the idea.";
+  const big = el("p", {className: "big", tabIndex: -1}, `${ps} of ${pz.length} solved`);
+  app.replaceChildren(el("p", {className: "kicker"}, "Puzzle set complete"), big, el("p", {}, msg), el("div", {className: "actions"}, again, back));
+  big.focus();
+}
+
+menuBtn = el("button", {type: "button", className: "menu-btn", textContent: "Menu", hidden: true});
+menuBtn.onclick = home;
+document.querySelector("header").append(menuBtn);
+home();

@@ -2,6 +2,7 @@
 --font:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--glyph:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols","DejaVu Sans",sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#0d1818;--sq:#112222;--panel:#13262a;--ink:#e8f1ef;--dark:#3a7771;--light:#1f3636;--accent:#efbd45;--ok:#5fc08a;--bad:#e27a68}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;min-height:100vh;color:var(--ink);font:400 1.1rem/1.5 var(--font);padding:2rem 1rem 4rem;
 background:conic-gradient(var(--sq) 25%,transparent 0 50%,var(--sq) 0 75%,transparent 0) 0 0/112px 112px,var(--bg)}
 header,main{max-width:40rem;margin:0 auto}
@@ -41,3 +42,9 @@ button:disabled{cursor:default}
 .sq.b{color:#0b1414}
 @media (max-width:30rem){main{padding:1.25rem 1rem 1.5rem;box-shadow:5px 5px 0 var(--dark)}.bar{grid-template-columns:6rem 1fr}.tile{width:4rem;height:4rem;font-size:2.8rem}}
 @media (prefers-reduced-motion:no-preference){button{transition:background .15s}}
+header{position:relative}
+.menu-btn{position:absolute;right:0;top:0;padding:.35rem .8rem;font-size:1rem;font-weight:600}
+.opts button strong{display:block}
+.opts button span{display:block;opacity:.8;font-size:.95rem}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.5rem}
+.actions .primary{margin-top:0}
