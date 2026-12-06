@@ -8,7 +8,7 @@ A small web app that asks twelve questions about chess and estimates your **play
 
 ## Modes
 
-The home screen offers two modes: the playstyle and level quiz, and a separate puzzle trainer that cycles through every puzzle in random order with a score at the end.
+The home screen offers two modes: the playstyle and level quiz, and a separate puzzle trainer. Each round has 10 random puzzles (4 easy, 3 medium, 3 hard) with a score at the end.
 
 ## Run it
 
